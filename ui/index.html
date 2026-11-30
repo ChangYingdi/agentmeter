@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AgentMeter — A2A Payment Reconciliation</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: system-ui, sans-serif; margin: 2rem; background: #0b0e14; color: #e6e6e6; }
+  h1 { font-size: 1.4rem; margin-bottom: 0.2rem; }
+  .sub { color: #8a93a6; margin-bottom: 1.2rem; }
+  .cards { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  .card { background: #141926; border: 1px solid #232a3d; border-radius: 10px; padding: 1rem 1.2rem; min-width: 160px; }
+  .card .v { font-size: 1.5rem; font-weight: 700; }
+  .card .k { color: #8a93a6; font-size: 0.85rem; }
+  table { border-collapse: collapse; width: 100%; background: #10141f; }
+  th, td { border-bottom: 1px solid #232a3d; padding: 0.5rem 0.6rem; text-align: left; font-size: 0.88rem; }
+  th { color: #8a93a6; font-weight: 600; }
+  .ok { color: #4ade80; } .bad { color: #f87171; } .warn { color: #fbbf24; }
+  code { font-size: 0.8rem; color: #a5b4fc; word-break: break-all; }
+  a { color: #7dd3fc; }
+  .flow { color: #8a93a6; font-size: 0.85rem; margin: 0.6rem 0 1.2rem; }
+  .flow b { color: #e6e6e6; }
+</style>
+</head>
+<body>
+  <h1>AgentMeter — Agent-to-Agent Payment Reconciliation</h1>
+  <div class="sub">Every metered API call: <b>call → Payment Mandate → EIP-712 signature → HSP Gateway → on-chain payment → receipt</b>. Mode and deployment info below come from the recorded run.</div>
+  <div class="flow" id="deployment">loading deployment…</div>
+  <div class="cards" id="cards"></div>
+  <p><a href="/api/export.csv">⬇ Export ledger as CSV</a></p>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th><th>Time (UTC)</th><th>Service</th><th>Seller agent</th><th>Amount</th>
+        <th>Status</th><th>Flow / Payment request</th><th>Payment tx</th><th>Policy anchor tx</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+<script>
+  const short = (h) => (h ? h.slice(0, 10) + '…' + h.slice(-6) : '—');
+  async function main() {
+    const dep = await (await fetch('/api/deployment')).json();
+    document.getElementById('deployment').innerHTML =
+      'Mode: <b>' + (dep.mode || 'live') + '</b>' +
+      (dep.mockUsdc ? ' · Token (sim USDC): <code>' + dep.mockUsdc + '</code>' : '') +
+      (dep.meterPolicy ? ' · MeterPolicy: <code>' + dep.meterPolicy + '</code>' : '') +
+      (dep.note ? ' · ' + dep.note : '');
+    const { entries, summary } = await (await fetch('/api/ledger')).json();
+    const rejected = entries.filter(e => e.status === 'policy-rejected').length;
+    const failed = entries.filter(e => e.status === 'payment-failed').length;
+    document.getElementById('cards').innerHTML = [
+      ['Settled calls', summary.settledCount],
+      ['Settled total', '$' + summary.settledUsd + ' USDC'],
+      ['Policy-rejected', rejected],
+      ['Gateway-failed', failed],
+      ['Ledger entries', summary.totalEntries],
+    ].map(([k, v]) => '<div class="card"><div class="v">' + v + '</div><div class="k">' + k + '</div></div>').join('');
+    document.getElementById('rows').innerHTML = entries.map(e => {
+      const cls = e.status === 'payment-safe' ? 'ok' : e.status === 'policy-rejected' ? 'warn' : 'bad';
+      return '<tr>' +
+        '<td>' + e.seq + '</td><td>' + e.ts.replace('T', ' ').slice(0, 19) + '</td>' +
+        '<td>' + e.service + '</td><td>' + (e.sellerAgent || '') + '</td>' +
+        '<td>$' + e.amountUsd + '</td>' +
+        '<td class="' + cls + '">' + e.status + (e.mode === 'sim-fallback' ? ' [sim-fallback: live unavailable]' : '') + (e.reason ? ' (' + e.reason + ')' : '') + '</td>' +
+        '<td><code>' + (e.flowId || '—') + '</code></td>' +
+        '<td><code title="' + (e.txHash || '') + '">' + short(e.txHash) + '</code></td>' +
+        '<td><code title="' + (e.anchorTx || '') + '">' + short(e.anchorTx) + '</code></td></tr>';
+    }).join('');
+  }
+  main();
+</script>
+</body>
+</html>
