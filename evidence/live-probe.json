@@ -1,0 +1,11 @@
+{
+  "probedAt": "2026-11-30T04:40:24.891Z",
+  "endpoint": "https://mcp-qa.hashkeymerchant.com/",
+  "initialize": {
+    "ok": false,
+    "error": "HTTP 403 from HSP endpoint on initialize",
+    "httpStatus": 403,
+    "raw": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!--<![endif]-->\n<head>\n<title>Attention Required! | Cloudflare</title>\n<meta charset=\"UTF-8\" />\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta http-equiv=\"X-UA-Compatible\" "
+  },
+  "getChainConfig": null
+}

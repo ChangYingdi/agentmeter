@@ -1,0 +1,29 @@
+=== AgentMeter sim run ===
+mode=sim network=hashkey-testnet chainId=133 merchant=AgentMeter
+payer=0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 relayer=0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+MockUSDC deployed=0x5FbDB2315678afecb367f032d93F642f64180aa3 payer funded 100.00 USDC
+MeterPolicy deployed=0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+policy #1 registered: market-data payee=0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC price=$0.50 cap=$2.00
+policy #2 registered: translate payee=0x90F79bf6EB2c4f870365E785982E1f101E93b906 price=$0.25 cap=$1.00
+policy #3 registered: inference payee=0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 price=$1.00 cap=$2.00
+sim gateway up on :8410, tools: get_chain_config, create_order, prepare_payment, finalize_payment, submit_payment, query_payment
+get_chain_config -> {"network":"hashkey-testnet","chainId":133,"coin":"USDC","address":"0x5FbDB2315678afecb367f032d93F642f64180aa3","decimals":6,"protocol":"eip3009"}
+call market-data: payment-safe tx=0xd5296141a9bf1950a9baa921441457cc90b7a67d0769bcd8b2890ba7b7da033c
+call market-data: payment-safe tx=0x4dc6e1ae8f20ed2325743d6b8dd25dcdacf2373447dc58291de4f34e2fe95223
+call translate: payment-safe tx=0xfcadc538a9e30a388f564a880bd1a11b882cb5e0e468d3e51c1f43e42808d3ce
+call inference: payment-safe tx=0x5cef3263380a6fb98409dd0ea4d38f4e7a3cb0dbceafc89907989602790c398f
+call market-data: payment-safe tx=0x86b71a8d6d32895ee0e160c1fb2e986ec537a74f8e63fd01aa9356d9a3b78017
+call translate: payment-safe tx=0xe1fc229888b61464190dfcfc1a4ff09694c30b86ba26e8baa94fa023e795d503
+call inference: payment-safe tx=0x9454f2732682fb55741eec2ab3f1aec8e4016b34a5a87e3947a655979c37c146
+call market-data: payment-safe tx=0xea8960f259c8f0ad600899370aacb1c0e236663000fbf62dd1fc7e60454ac9cc
+call market-data: policy-rejected reason=revoked (cap exhausted)
+ledger summary: {"totalEntries":9,"settledCount":8,"settledRaw":"4500000","settledUsd":"4.50","byService":{"market-data":{"settled":4,"rejected":1,"failed":0,"settledRaw":"2000000"},"translate":{"settled":2,"rejected":0,"failed":0,"settledRaw":"500000"},"inference":{"settled":2,"rejected":0,"failed":0,"settledRaw":"2000000"}}}
+seller OracleFeed Agent (0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC) balance: 2.0 USDC
+seller Lingua Agent (0x90F79bf6EB2c4f870365E785982E1f101E93b906) balance: 0.5 USDC
+seller Inference Agent (0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65) balance: 2.0 USDC
+payer balance: 95.5 USDC
+policy engine snapshot: [{"payee":"0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC","label":"market-data","pricePerCallRaw":"500000","capTotalRaw":"2000000","spentRaw":"2000000","calls":4,"expiresAt":0,"active":false,"revokedReason":"cap exhausted"},{"payee":"0x90F79bf6EB2c4f870365E785982E1f101E93b906","label":"translate","pricePerCallRaw":"250000","capTotalRaw":"1000000","spentRaw":"500000","calls":2,"expiresAt":0,"active":true,"revokedReason":null},{"payee":"0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65","label":"inference","pricePerCallRaw":"1000000","capTotalRaw":"2000000","spentRaw":"2000000","calls":2,"expiresAt":0,"active":false,"revokedReason":"cap exhausted"}]
+on-chain policy #1 payee=0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc spent=2000000 calls=4 active=false
+on-chain policy #2 payee=0x90f79bf6eb2c4f870365e785982e1f101e93b906 spent=500000 calls=2 active=true
+on-chain policy #3 payee=0x15d34aaf54267db7d7c367839aaf71a00a2c6a65 spent=2000000 calls=2 active=false
+SIM RUN OK: 8 settled, 1 policy-rejected (cap), all receipts on-chain anchored.

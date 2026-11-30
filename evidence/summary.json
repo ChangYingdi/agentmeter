@@ -1,0 +1,26 @@
+{
+  "totalEntries": 9,
+  "settledCount": 8,
+  "settledRaw": "4500000",
+  "settledUsd": "4.50",
+  "byService": {
+    "market-data": {
+      "settled": 4,
+      "rejected": 1,
+      "failed": 0,
+      "settledRaw": "2000000"
+    },
+    "translate": {
+      "settled": 2,
+      "rejected": 0,
+      "failed": 0,
+      "settledRaw": "500000"
+    },
+    "inference": {
+      "settled": 2,
+      "rejected": 0,
+      "failed": 0,
+      "settledRaw": "2000000"
+    }
+  }
+}
