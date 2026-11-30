@@ -1,0 +1,21 @@
+{
+  "name": "agentmeter",
+  "version": "1.0.0",
+  "description": "AgentMeter \u2014 metered agent-to-agent payments over HSP (HashKey Settlement Platform). Buyer agents pay seller agents per API call: Payment Mandate -> EIP-712 signature -> HSP Gateway execution -> auditable receipts. Dual mode: sim (local HSP-compatible gateway + anvil) and live (official HSP QA MCP server).",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "sim": "node js/run-sim.js",
+    "probe-live": "node js/probe-live.js",
+    "serve": "node js/server.js",
+    "test": "node --test test-js/*.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ethers": "^6.17.0"
+  }
+}
