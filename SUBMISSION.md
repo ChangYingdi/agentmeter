@@ -118,8 +118,8 @@ Seller Agents (market data / translate / inference)   Ledger + Dashboard
 - **Description:** （用上文 What it does / 功能 与 Architecture / 架构
   全文）
 - **Track:** Agent Payments & A2A Settlement
-- **Git repo:** <TO FILL: 本仓库链接>
-- **Demo video:** <TO FILL>
+- **Git repo:** https://github.com/ChangYingdi/agentmeter
+- **Demo video:** https://www.youtube.com/watch?v=C6DlaUHI5Aw
 - **What HSP parts are used:** official HSP QA MCP server tool surface
   (get_chain_config / create_order / prepare_payment / finalize_payment /
   submit_payment / query_payment), AP2-style Cart Mandate, EIP-712
